@@ -1,0 +1,103 @@
+<h1>STUDENT FORM</h1>
+<div id="form">
+<form >
+    <table border="2">
+        <tr>
+            <th>Name</th>
+          <td><input id="name" type="text" placeholder="name"></td>
+        </tr>
+        <tr>
+            <th>Age</th>
+            <td><input id="age" type="number" placeholder="age"></td>
+        </tr>
+        <tr>
+            <th>Gender</th>
+            <td><input id="gender" type="radio" name="Gender" value="Male"> Male
+                <input id="gender" type="radio" name="Gender" value="Female" > Female</td>
+             </tr>
+             <tr>
+                <th>Course</th>
+                <td><select id="option">
+                    <option value="">Select</option>
+                    <option value="JavaScript">JavaScript</option>
+                    <option value="Python">Python</option>
+                    <option value="HTML">HTML</option>
+                    <option value="CSS">CSS</option>
+                </select></td>
+             </tr>
+            <tr>
+                <th>E-mail</th>
+                <td><input id="email" type="email" name="email" placeholder="email"></td>
+            </tr>
+            <tr>
+                <td colspan="2"><button id="btn" type="submit" style="width:100%;background-color:rgb(210, 210, 243)">Submit</button></td>
+            </tr>
+            
+    </table>
+</form>
+</div>
+<form>
+    <table border="1">
+        <tr>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Course</th>
+            <th>Gender</th>
+            <th>Email</th>
+            <th>Action</th>
+        </tr>
+       <tbody id="container">
+        <!--rows will be added here-->
+        
+        
+       </tbody>
+    </table>
+</form>
+<script> 
+     
+ var btn=document.getElementById("btn")
+    btn.addEventListener("click",function(){
+        event.preventDefault()//stops refresh  
+    var sname=document.getElementById("name")
+    var age=document.getElementById("age")
+    var gender=document.querySelector('input[name="Gender"]:checked')
+    var course=document.getElementById("option")
+    var email=document.getElementById("email")
+     var tableBody=document.getElementById("container")
+    if(!gender){
+    alert("Please select gender!");
+    return;
+}
+   
+
+    console.log("Name:",sname.value)
+    console.log("age:",age.value)
+    console.log("gender:",gender?gender.value:"not selected")
+    console.log("course:",course.value)
+    console.log("email:",email.value)
+    //get bottom table body
+  
+        //create new row with all values+delete button
+        var newrow=
+        `<tr>
+            <td>${sname.value}</td>
+            <td>${age.value}</td>
+            <td>${course.value}</td>
+            <td>${gender?gender.value:"notselected"}</td>
+            
+            <td>${email.value}</td>
+           
+            <td><button onclick="this.closest('tr').remove(event)">Delete</buton>
+                </td>
+                </tr>`
+                //add row to bottom table
+                tableBody.innerHTML+=newrow
+                //clear from after submit
+                sname.value=""
+                age.value=""
+                email.value=""
+                course.selectedIndex= 0
+
+    })
+</script>
+
